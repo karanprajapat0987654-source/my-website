@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gadh Ganesh Ji</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#fff3e0;
+  font-family:Arial, sans-serif;
+}
+
+.box{
+  text-align:center;
+  padding:20px;
+}
+
+/* Ganesh image */
+img.main{
+  width:280px;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+/* Result photo */
+#result img{
+  width:280px;
+  border-radius:15px;
+}
+
+h1{
+  font-size:22px;
+  margin-bottom:20px;
+}
+
+button{
+  padding:12px 25px;
+  font-size:18px;
+  margin:10px;
+  cursor:pointer;
+  border:none;
+  border-radius:8px;
+}
+
+.yes{
+  background:#ff9800;
+  color:white;
+}
+
+#no{
+  position:absolute;
+  background:#ccc;
+}
+
+/* Hidden result */
+#result{
+  display:none;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <!-- Ganesh Ji image -->
+  <img src="./gadh-ganesh.jpg" class="main">
+
+  <!-- Initial text -->
+  <h1 id="mainText">
+    14 February ko club aur pub to sab jaayenge,<br>
+    par <b>apan Gadh Ganesh Ji ke chalte hain.</b> 😊🙏
+  </h1>
+
+  <!-- Buttons -->
+  <button id="yesBtn" class="yes" onclick="yes()">Yes 🙏</button>
+  <button id="no" onmouseover="run()">No 😅</button>
+
+  <!-- YES click result -->
+  <div id="result">
+    <img src="./friends.jpg">
+    <h2 style="color:#1e88e5;">Chalo phir 🙃</h2>
+  </div>
+
+</div>
+
+<script>
+let size = 18;
+
+function yes(){
+  document.getElementById("mainText").style.display = "none";
+  document.getElementById("yesBtn").style.display = "none";
+  document.getElementById("no").style.display = "none";
+  document.getElementById("result").style.display = "block";
+}
+
+function run(){
+  let x = Math.random() * (window.innerWidth - 120);
+  let y = Math.random() * (window.innerHeight - 60);
+  let noBtn = document.getElementById("no");
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  size += 3;
+  let yesBtn = document.getElementById("yesBtn");
+  yesBtn.style.fontSize = size + "px";
+  yesBtn.style.padding =
+    (12 + size/4) + "px " + (25 + size/2) + "px";
+}
+</script>
+
+</body>
+</html>
